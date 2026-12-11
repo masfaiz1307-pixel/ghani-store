@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import LogoutButton from "@/components/admin/LogoutButton";
@@ -35,7 +36,7 @@ const ADMIN_MODULES = [
   },
 ];
 
-export default async function AdminDashboardPage() {
+async function AdminDashboardContent() {
   const { profile, email } = await requireAdmin();
 
   return (
@@ -96,5 +97,19 @@ export default async function AdminDashboardPage() {
         </section>
       </main>
     </div>
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-stone-50 text-sm text-stone-500">
+          Memuat dashboard admin...
+        </div>
+      }
+    >
+      <AdminDashboardContent />
+    </Suspense>
   );
 }

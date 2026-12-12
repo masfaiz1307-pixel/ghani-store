@@ -11,7 +11,12 @@ interface ProductDetailProps {
   params: Promise<{ slug: string }>;
 }
 
-async function ProductDetailContent({ slug }: { slug: string }) {
+async function ProductDetailContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const supabase = await createClient();
 
   const { data: productData } = await supabase
@@ -104,9 +109,7 @@ async function ProductDetailContent({ slug }: { slug: string }) {
   );
 }
 
-export default async function ProductDetailPage({ params }: ProductDetailProps) {
-  const { slug } = await params;
-
+export default function ProductDetailPage({ params }: ProductDetailProps) {
   return (
     <Suspense
       fallback={
@@ -115,7 +118,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         </div>
       }
     >
-      <ProductDetailContent slug={slug} />
+      <ProductDetailContent params={params} />
     </Suspense>
   );
 }

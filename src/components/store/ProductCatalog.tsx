@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Category, Product } from "@/types/database";
 import { formatIDR } from "@/lib/format";
+import AddToCartButton from "@/components/store/AddToCartButton";
 
 interface ProductCatalogProps {
   categories: Category[];
@@ -110,12 +111,11 @@ export default function ProductCatalog({
               !isOutOfStock && product.stock_qty <= product.low_stock_threshold;
 
             return (
-              <Link
+              <div
                 key={product.id}
-                href={`/produk/${product.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition hover:border-emerald-300 hover:shadow-md"
               >
-                <div>
+                <Link href={`/produk/${product.slug}`} className="group block">
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
                       {categoryName}
@@ -142,17 +142,31 @@ export default function ProductCatalog({
                   <p className="mt-1 line-clamp-2 text-sm text-stone-600">
                     {product.description || "Menu favorit dari Ghani Store."}
                   </p>
-                </div>
+                </Link>
 
-                <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-3">
-                  <span className="text-lg font-bold text-emerald-700">
-                    {formatIDR(product.price_idr)}
-                  </span>
-                  <span className="text-xs font-semibold text-stone-500 group-hover:text-emerald-700">
-                    Lihat Detail &rarr;
-                  </span>
+                <div className="mt-5 space-y-3 border-t border-stone-100 pt-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-lg font-bold text-emerald-700">
+                      {formatIDR(product.price_idr)}
+                    </span>
+                    <Link
+                      href={`/produk/${product.slug}`}
+                      className="text-xs font-semibold text-stone-500 hover:text-emerald-700"
+                    >
+                      Detail &rarr;
+                    </Link>
+                  </div>
+
+                  <AddToCartButton
+                    productId={product.id}
+                    slug={product.slug}
+                    name={product.name}
+                    priceIdr={product.price_idr}
+                    stockQty={product.stock_qty}
+                    isAvailable={product.is_available}
+                  />
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

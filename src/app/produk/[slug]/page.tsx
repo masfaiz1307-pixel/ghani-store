@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import StoreHeader from "@/components/store/StoreHeader";
+import AddToCartButton from "@/components/store/AddToCartButton";
 import { formatIDR } from "@/lib/format";
 import type { Category, Product } from "@/types/database";
 
@@ -87,15 +88,15 @@ async function ProductDetailContent({ slug }: { slug: string }) {
           </div>
 
           <div className="mt-8 rounded-xl border border-stone-200 bg-stone-50 p-4">
-            <button
-              type="button"
-              disabled
-              className="w-full cursor-not-allowed rounded-xl bg-stone-300 px-5 py-3 text-sm font-semibold text-stone-600"
-            >
-              {isOutOfStock
-                ? "Stok Sedang Habis"
-                : "Tambah ke Keranjang (Hadir di Sprint 2)"}
-            </button>
+            <AddToCartButton
+              productId={product.id}
+              slug={product.slug}
+              name={product.name}
+              priceIdr={product.price_idr}
+              stockQty={product.stock_qty}
+              isAvailable={product.is_available}
+              showQuantityPicker
+            />
           </div>
         </div>
       </main>

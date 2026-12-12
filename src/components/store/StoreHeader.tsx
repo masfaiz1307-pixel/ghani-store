@@ -47,6 +47,12 @@ export default function StoreHeader({
             Menu
           </Link>
           <Link
+            href="/pesanan"
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:bg-stone-100"
+          >
+            Cek Pesanan
+          </Link>
+          <Link
             href="/keranjang"
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
           >

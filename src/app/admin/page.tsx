@@ -19,14 +19,14 @@ const ADMIN_MODULES = [
   {
     title: "Pesanan Masuk",
     description: "Terima atau tolak pesanan pelanggan & ubah status.",
-    status: "Sprint 2",
-    href: null,
+    status: "Aktif",
+    href: "/admin/orders",
   },
   {
     title: "Stok & Inventaris",
     description: "Catat stok masuk/keluar dan pantau stok menipis.",
-    status: "Sprint 2",
-    href: null,
+    status: "Aktif",
+    href: "/admin/inventory",
   },
   {
     title: "Laporan Penjualan",

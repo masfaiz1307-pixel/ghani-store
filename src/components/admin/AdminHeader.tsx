@@ -4,13 +4,15 @@ import LogoutButton from "@/components/admin/LogoutButton";
 interface AdminHeaderProps {
   adminName: string;
   email?: string;
-  activeTab?: "dashboard" | "products" | "categories";
+  activeTab?: "dashboard" | "orders" | "products" | "categories" | "inventory";
 }
 
 const NAV_ITEMS = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
+  { key: "orders", label: "Pesanan", href: "/admin/orders" },
   { key: "products", label: "Produk", href: "/admin/products" },
   { key: "categories", label: "Kategori", href: "/admin/categories" },
+  { key: "inventory", label: "Stok", href: "/admin/inventory" },
 ] as const;
 
 export default function AdminHeader({

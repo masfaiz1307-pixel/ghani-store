@@ -31,14 +31,14 @@ const ADMIN_MODULES = [
   {
     title: "Laporan Penjualan",
     description: "Ringkasan omzet harian, mingguan, bulanan & terlaris.",
-    status: "Sprint 2",
-    href: null,
+    status: "Aktif",
+    href: "/admin/reports",
   },
   {
     title: "Pengaturan Toko",
     description: "Ubah nama toko, WhatsApp, jam buka & ongkos kirim.",
-    status: "Sprint 2",
-    href: null,
+    status: "Aktif",
+    href: "/admin/settings",
   },
 ];
 

@@ -7,7 +7,7 @@ import OrderManager, {
 } from "@/components/admin/OrderManager";
 
 async function AdminOrdersContent() {
-  const { userId, profile, email } = await requireAdmin();
+  const { profile, email } = await requireAdmin();
   const supabase = await createClient();
 
   const { data } = await supabase
@@ -35,7 +35,7 @@ async function AdminOrdersContent() {
           </p>
         </div>
 
-        <OrderManager initialOrders={orders} adminId={userId} />
+        <OrderManager initialOrders={orders} />
       </main>
     </div>
   );

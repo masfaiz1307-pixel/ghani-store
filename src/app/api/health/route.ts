@@ -36,14 +36,16 @@ export async function GET() {
     }
   }
 
+  const isHealthy = databaseStatus === "connected";
+
   return NextResponse.json(
     {
-      status: "ok",
+      status: isHealthy ? "ok" : "degraded",
       store: storeName,
       database: databaseStatus,
       environment: process.env.NODE_ENV ?? "development",
       timestamp: new Date().toISOString(),
     },
-    { status: 200 }
+    { status: isHealthy ? 200 : 503 }
   );
 }

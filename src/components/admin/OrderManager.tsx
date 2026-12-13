@@ -13,7 +13,6 @@ export interface OrderWithItems extends Order {
 
 interface OrderManagerProps {
   initialOrders: OrderWithItems[];
-  adminId: string;
 }
 
 const FILTER_TABS: { key: "all" | OrderStatus; label: string }[] = [
@@ -34,10 +33,7 @@ function toWhatsAppUrl(rawPhone: string): string {
   return `https://wa.me/${normalized}`;
 }
 
-export default function OrderManager({
-  initialOrders,
-  adminId,
-}: OrderManagerProps) {
+export default function OrderManager({ initialOrders }: OrderManagerProps) {
   const router = useRouter();
   const [orders, setOrders] = useState<OrderWithItems[]>(initialOrders);
   const [activeFilter, setActiveFilter] = useState<"all" | OrderStatus>("all");
@@ -71,7 +67,6 @@ export default function OrderManager({
     const supabase = createClient();
     const { error } = await supabase.rpc("confirm_order_and_deduct_stock", {
       p_order_id: order.id,
-      p_admin_id: adminId,
     });
 
     if (error) {
@@ -98,10 +93,10 @@ export default function OrderManager({
     setFeedback(null);
 
     const supabase = createClient();
-    const { error } = await supabase
-      .from("orders")
-      .update({ status: nextStatus })
-      .eq("id", order.id);
+    const { error } = await supabase.rpc("update_order_status", {
+      p_order_id: order.id,
+      p_next_status: nextStatus,
+    });
 
     if (error) {
       setFeedback({

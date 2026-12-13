@@ -6,7 +6,7 @@ import InventoryManager from "@/components/admin/InventoryManager";
 import type { InventoryTransaction, Product } from "@/types/database";
 
 async function AdminInventoryContent() {
-  const { userId, profile, email } = await requireAdmin();
+  const { profile, email } = await requireAdmin();
   const supabase = await createClient();
 
   const [prodRes, txRes] = await Promise.all([
@@ -42,7 +42,6 @@ async function AdminInventoryContent() {
         <InventoryManager
           initialProducts={products}
           initialTransactions={transactions}
-          adminId={userId}
         />
       </main>
     </div>

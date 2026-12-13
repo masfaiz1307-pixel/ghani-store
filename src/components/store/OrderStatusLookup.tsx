@@ -10,11 +10,9 @@ import type { FulfillmentType, OrderStatus } from "@/types/database";
 
 interface OrderStatusResult {
   order_code: string;
-  customer_name: string;
   fulfillment_type: FulfillmentType;
   status: OrderStatus;
   total_amount_idr: number;
-  notes: string;
   created_at: string;
   items: {
     product_name: string;
@@ -158,8 +156,6 @@ export default function OrderStatusLookup() {
                 {order.order_code}
               </h2>
               <p className="mt-1 text-sm text-stone-600">
-                Pemesan: <span className="font-semibold">{order.customer_name}</span>{" "}
-                &bull;{" "}
                 {order.fulfillment_type === "pickup"
                   ? "Ambil di Toko"
                   : "Antar (Delivery)"}
@@ -204,12 +200,6 @@ export default function OrderStatusLookup() {
                 </li>
               ))}
             </ul>
-
-            {order.notes && (
-              <p className="mt-3 rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-600">
-                Catatan: {order.notes}
-              </p>
-            )}
 
             <div className="mt-4 flex justify-between border-t border-stone-200 pt-3 text-base font-bold text-stone-900">
               <span>Total Pembayaran</span>

@@ -8,13 +8,11 @@ import type { InventoryTransaction, Product } from "@/types/database";
 interface InventoryManagerProps {
   initialProducts: Product[];
   initialTransactions: InventoryTransaction[];
-  adminId: string;
 }
 
 export default function InventoryManager({
   initialProducts,
   initialTransactions,
-  adminId,
 }: InventoryManagerProps) {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -88,9 +86,7 @@ export default function InventoryManager({
         (transactionType === "stock_in"
           ? "Penambahan stok manual"
           : "Pengurangan stok manual"),
-      p_admin_id: adminId,
     });
-
     if (error) {
       setFeedback({
         type: "error",
@@ -142,11 +138,10 @@ export default function InventoryManager({
           {feedback && (
             <div
               role="alert"
-              className={`mt-4 rounded-lg border px-3.5 py-2.5 text-sm ${
-                feedback.type === "success"
+              className={`mt-4 rounded-lg border px-3.5 py-2.5 text-sm ${feedback.type === "success"
                   ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                   : "border-red-200 bg-red-50 text-red-700"
-              }`}
+                }`}
             >
               {feedback.text}
             </div>
@@ -182,22 +177,20 @@ export default function InventoryManager({
                 <button
                   type="button"
                   onClick={() => setTransactionType("stock_in")}
-                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
-                    transactionType === "stock_in"
+                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${transactionType === "stock_in"
                       ? "border-emerald-700 bg-emerald-50 text-emerald-800"
                       : "border-stone-200 bg-white text-stone-700"
-                  }`}
+                    }`}
                 >
                   + Stok Masuk
                 </button>
                 <button
                   type="button"
                   onClick={() => setTransactionType("stock_out")}
-                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
-                    transactionType === "stock_out"
+                  className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${transactionType === "stock_out"
                       ? "border-red-600 bg-red-50 text-red-800"
                       : "border-stone-200 bg-white text-stone-700"
-                  }`}
+                    }`}
                 >
                   - Stok Keluar
                 </button>
@@ -287,11 +280,10 @@ export default function InventoryManager({
                         </td>
                         <td className="py-3 pr-4">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                              isIn
+                            className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isIn
                                 ? "bg-emerald-50 text-emerald-700"
                                 : "bg-red-50 text-red-700"
-                            }`}
+                              }`}
                           >
                             {isIn ? "Masuk" : "Keluar"}
                           </span>

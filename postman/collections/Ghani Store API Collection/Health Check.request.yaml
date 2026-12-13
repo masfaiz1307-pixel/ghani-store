@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Health Check API
+
+  Method: GET  
+  Endpoint: [http://localhost:3000/api/health](http://localhost:3000/api/health)
+
+  Purpose:  
+  Checks whether the Ghani Store application is running  
+  and reports the database connection status.
+
+  Expected Status: 200 OK
+
+  Automated Tests:
+
+  1. Verify HTTP status is 200.
+      
+  2. Verify API response status is ok.
+url: http://localhost:3000/api/health
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"API status is ok\", function () {\r
+
+      \    const response = pm.response.json();\r
+
+      \    pm.expect(response.status).to.eql(\"ok\");\r
+
+      });"
+    language: text/javascript
+order: 1000

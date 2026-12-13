@@ -3,6 +3,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import AdminHeader from "@/components/admin/AdminHeader";
 
+export const instant = false;
+
 const ADMIN_MODULES = [
   {
     title: "Kelola Produk",
@@ -73,11 +75,10 @@ async function AdminDashboardContent() {
                 <>
                   <div className="flex items-center justify-between">
                     <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                        mod.href
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${mod.href
                           ? "bg-emerald-50 text-emerald-700"
                           : "bg-stone-100 text-stone-600"
-                      }`}
+                        }`}
                     >
                       {mod.status}
                     </span>
